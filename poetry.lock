@@ -55,7 +55,7 @@ version = "0.10.9.9"
 description = "Enables Python programs to dynamically access arbitrary Java objects"
 optional = false
 python-versions = "*"
-groups = ["test"]
+groups = ["main"]
 files = [
     {file = "py4j-0.10.9.9-py2.py3-none-any.whl", hash = "sha256:c7c26e4158defb37b0bb124933163641a2ff6e3a3913f7811b0ddbe07ed61533"},
     {file = "py4j-0.10.9.9.tar.gz", hash = "sha256:f694cad19efa5bd1dee4f3e5270eb406613c974394035e5bfc4ec1aba870b879"},
@@ -82,7 +82,7 @@ version = "4.3.0"
 description = "Apache Spark Python API"
 optional = false
 python-versions = ">=3.11"
-groups = ["test"]
+groups = ["main"]
 files = [
     {file = "pyspark-4.3.0.tar.gz", hash = "sha256:e8c517948eff7088a7aa07449aa8eafa4a15a8d50319de2525a6fd26622476c6"},
 ]
@@ -151,4 +151,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14"
-content-hash = "0419e3da1352740568cee83eeee59cf86d510046b0c254adafcbce20892355b8"
+content-hash = "32255f1917cb47bd010b711e7c78622210ef320982f8d7a435c4aebfa33b2d8b"
