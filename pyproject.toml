@@ -23,3 +23,10 @@ test = [
     "pytest (>=9.2.0,<10.0.0)",
     "ruff (>=0.17.7,<0.18.0)",
 ]
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+commit_parser = "conventional"
+build_command = "poetry build"
+tag_format = "v{version}"
+commit_message = "chore(release): {version} [skip actions]"

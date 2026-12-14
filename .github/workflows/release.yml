@@ -1,0 +1,66 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full history and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Poetry and semantic-release
+        run: |
+          pipx install poetry
+          pipx install python-semantic-release
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Calculate next version, update changelog and tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: semantic-release version
+
+      - name: Build wheel
+        run: poetry build
+
+      - name: Publish to private registry (simulated when secrets absent)
+        env:
+          REGISTRY_URL: ${{ vars.PACKAGE_REGISTRY_URL }}
+          REGISTRY_TOKEN: ${{ secrets.PACKAGE_REGISTRY_TOKEN }}
+        run: |
+          if [ -n "$REGISTRY_URL" ] && [ -n "$REGISTRY_TOKEN" ]; then
+            poetry config repositories.private "$REGISTRY_URL"
+            poetry publish --repository private \
+              --username __token__ \
+              --password "$REGISTRY_TOKEN" \
+              --no-interaction
+          else
+            echo "No private registry configured; running in simulation/dry-run mode."
+            ls -la dist/
+            echo "Built artifacts:"
+            echo "$(ls dist/*.whl)"
+          fi
