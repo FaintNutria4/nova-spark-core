@@ -1,5 +1,65 @@
-Nova Spark Core 1.0.0
+# NovaRetail — DataOps Software Engineer
 
-#Features
+## Decisiones
 
-- Add Metadata
+### Parte 1 — Nueva release de `nova-spark-core`
+
+- Spark como dependencia de nova-spark para que se propague.
+- Cambio poetry version minor porque es compatible.
+- Separacion en group test de las librerias de testing.
+
+### Parte 2 — CI/CD y release automatizada
+
+- CI se ejecuta en PR y push a main.
+- Release se ejecuta exclusivamente despues de ci correcto en main, no basta con ci en pr. Detecta automaticamente el mayor cambio de los commits y con python semantic release y usando la convenion de commits (fix, feat y x!) se actualiza la version automaticamente.
+- Cuando release publica el commit que cambia la version se usa [skip actions] para no entra en un bucle 
+    (ci --> release --> commit --> ci --> etc)
+
+
+## Entorno de desarrollo
+
+Requisitos:
+
+- Python 3.14
+- Poetry 2.x
+- JDK 17/21
+
+Instalación de `nova-spark-core`:
+
+```bash
+cd nova-spark-core
+poetry install --with test
+```
+
+Instalación de `etl-sales-pipeline`:
+
+```bash
+cd etl-sales-pipeline
+poetry install --with test
+```
+
+Para consumir `nova-spark-core` se debe configurar `poetry config http-basic.github <usuario> <token>`.
+
+## Cómo probar los flujos
+
+### Librería `nova-spark-core`
+
+```bash
+cd nova-spark-core
+poetry install --with test
+poetry run ruff check .
+poetry run ruff format --check .
+poetry run pytest -q
+poetry build
+
+```
+
+### ETL `etl-sales-pipeline`
+
+```bash
+cd etl-sales-pipeline
+poetry install --with test
+poetry run ruff check .
+poetry run pytest -q
+```
+

@@ -48,7 +48,6 @@ jobs:
         run: poetry build
 
       - name: Publish to GitHub Packages
-        if: ${{ vars.PUBLISH_PACKAGE == 'true' }}
         run: |
           poetry config repositories.github "https://pypi.pkg.github.com/${{ github.repository_owner }}/"
           poetry publish --repository github \
