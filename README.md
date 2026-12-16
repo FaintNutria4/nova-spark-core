@@ -15,6 +15,11 @@
 - Release se ejecuta exclusivamente despues de ci correcto en main, no basta con ci en pr. Detecta automaticamente el mayor cambio de los commits y con python semantic release y usando la convenion de commits (fix, feat y x!) se actualiza la version automaticamente.
 - Cuando release publica el commit que cambia la version se usa [skip actions] para no entra en un bucle 
     (ci --> release --> commit --> ci --> etc)
+- Intente publicar el package en Github Packages pero este no soporta python, esta simulado. 
+Deberia utilizarse pipy, jfrog o azure artifacts para publicar y actualizar release.yml
+- En el repo etl ahora la version esta fijada apuntando al repositorio git.
+Se deberia modificar el poetry.source para que apunte a pipy, jfrong o azure artifacts y sustituir el codigo por el comentado. 
+El source debe ser explicit para priorizarlo frente a pipy o otros repos publicos.
 
 
 ## Entorno de desarrollo
