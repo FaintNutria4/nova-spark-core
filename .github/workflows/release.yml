@@ -47,20 +47,11 @@ jobs:
       - name: Build wheel
         run: poetry build
 
-      - name: Publish to private registry (simulated when secrets absent)
-        env:
-          REGISTRY_URL: ${{ vars.PACKAGE_REGISTRY_URL }}
-          REGISTRY_TOKEN: ${{ secrets.PACKAGE_REGISTRY_TOKEN }}
+      - name: Publish to GitHub Packages
+        if: ${{ vars.PUBLISH_PACKAGE == 'true' }}
         run: |
-          if [ -n "$REGISTRY_URL" ] && [ -n "$REGISTRY_TOKEN" ]; then
-            poetry config repositories.private "$REGISTRY_URL"
-            poetry publish --repository private \
-              --username __token__ \
-              --password "$REGISTRY_TOKEN" \
-              --no-interaction
-          else
-            echo "No private registry configured; running in simulation/dry-run mode."
-            ls -la dist/
-            echo "Built artifacts:"
-            echo "$(ls dist/*.whl)"
-          fi
+          poetry config repositories.github "https://pypi.pkg.github.com/${{ github.repository_owner }}/"
+          poetry publish --repository github \
+            --username "${{ github.actor }}" \
+            --password "${{ secrets.GITHUB_TOKEN }}" \
+            --no-interaction
