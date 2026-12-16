@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.1.2 (2026-12-16)
+
+### Bug Fixes
+
+- Parte 3 + modify release to always publish package
+  ([`905eb89`](https://github.com/FaintNutria4/nova-spark-core/commit/905eb89fbea4b99484f0e710f3b765ec2332d8ea))
+
+
 ## v1.1.1 (2026-12-16)
 
 ### Bug Fixes
