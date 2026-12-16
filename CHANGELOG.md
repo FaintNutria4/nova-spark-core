@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-12-16)
+
+### Features
+
+- Testing package release
+  ([`7c98438`](https://github.com/FaintNutria4/nova-spark-core/commit/7c984389b12a3a2fe700b5ff246121c8b633e363))
+
+
 ## v1.1.2 (2026-12-16)
 
 ### Bug Fixes
