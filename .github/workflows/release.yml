@@ -2,7 +2,7 @@ name: release
 
 on:
   workflow_run:
-    workflow: ci
+    workflows: ["ci"]
     branches: [main]
     types: [completed]
   workflow_dispatch:
