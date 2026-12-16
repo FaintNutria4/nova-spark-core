@@ -1,5 +1,6 @@
 # NovaRetail — DataOps Software Engineer
 
+
 ## Decisiones
 
 ### Parte 1 — Nueva release de `nova-spark-core`
